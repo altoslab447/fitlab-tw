@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>身形試衣間 FitLab TW｜台灣日常穿搭版型資料庫</title>
+<meta name="description" content="依身高、體型與日系骨格分類整理的 ZARA / GU / UNIQLO 季節特價與日常顯瘦穿搭公式、誠實缺點與關鍵配件搜尋指南。">
+<style>
+  :root {
+    --bg: oklch(96.2% 0.012 80);
+    --surface: oklch(98.4% 0.008 82);
+    --surface-alt: oklch(93.1% 0.016 78);
+    --ink: oklch(22.5% 0.014 60);
+    --ink-2: oklch(35.8% 0.018 62);
+    --ink-muted: oklch(44.2% 0.020 62);
+    --bronze: oklch(49.5% 0.062 66);
+    --bronze-line: oklch(49.5% 0.062 66 / 0.28);
+    --danger: oklch(41.5% 0.132 24);
+    --ok-bg: oklch(94.2% 0.026 150);
+    --ok-ink: oklch(34.0% 0.072 150);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --radius: 4px;
+    --max-w: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans", -apple-system, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .skip-link {
+    position: absolute; left: -9999px; top: var(--space-2);
+    background: var(--ink); color: var(--surface);
+    padding: var(--space-2) var(--space-4); font-size: 14px; border-radius: var(--radius);
+  }
+  .skip-link:focus { left: var(--space-3); z-index: 50; }
+  .banner {
+    max-width: var(--max-w); margin: var(--space-3) auto 0; padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius); font-size: 13px; border: 1px solid var(--bronze-line);
+    background: var(--surface-alt); color: var(--ink-2);
+  }
+  .banner.error { border-color: var(--danger); color: var(--danger); }
+  .banner.hidden { display: none; }
+
+  header.site-nav {
+    position: sticky; top: 0; z-index: 20;
+    background: oklch(96.2% 0.012 80 / 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bronze-line);
+  }
+  .nav-inner {
+    max-width: var(--max-w); margin: 0 auto; padding: var(--space-3) var(--space-5);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  }
+  .brand { display: flex; align-items: baseline; gap: var(--space-3); min-width: 0; }
+  .brand-en {
+    font-family: "Didot", "Bodoni 72", Georgia, serif;
+    font-size: 20px; letter-spacing: 0.08em; color: var(--ink);
+  }
+  .brand-zh {
+    font-family: "Songti TC", "Hiragino Mincho ProN", serif;
+    font-size: 15px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.04em;
+  }
+  .nav-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: var(--space-2) var(--space-4); border: 1px solid var(--ink);
+    border-radius: var(--radius); font-size: 13px; font-weight: 600;
+    background: transparent; color: var(--ink); white-space: nowrap;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+  }
+  .nav-cta:hover, .nav-cta:focus-visible {
+    background: var(--ink); color: var(--surface); outline: 2px solid var(--bronze); outline-offset: 2px;
+  }
+
+  main { max-width: var(--max-w); margin: 0 auto; padding: var(--space-8) var(--space-5) var(--space-16); }
+  .hero { padding-bottom: var(--space-7); border-bottom: 1px solid var(--bronze-line); margin-bottom: var(--space-7); }
+  .kicker {
+    font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.22em;
+    color: var(--bronze); text-transform: uppercase; margin-bottom: var(--space-3);
+  }
+  h1 {
+    font-family: "Songti TC", "Hiragino Mincho ProN", serif;
+    font-size: clamp(28px, 4.6vw, 44px); font-weight: 600;
+    line-height: 1.22; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: var(--space-3);
+  }
+  .hero-lead { max-width: 66ch; color: var(--ink-2); font-size: 15px; }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-5);
+    font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums;
+  }
+  .hero-stats strong { color: var(--ink); font-weight: 600; }
+
+  .filters {
+    background: var(--surface); border: 1px solid var(--bronze-line);
+    border-radius: var(--radius); padding: var(--space-5); margin-bottom: var(--space-6);
+    display: grid; gap: var(--space-4);
+  }
+  .search-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+  .search-input {
+    flex: 1 1 240px; min-width: 0; min-height: 40px;
+    padding: var(--space-2) var(--space-3); border: 1px solid var(--bronze-line);
+    border-radius: var(--radius); background: var(--bg); color: var(--ink); font-size: 14px;
+    transition: border-color 160ms var(--ease-out);
+  }
+  .search-input:focus { outline: 2px solid var(--bronze); outline-offset: 2px; border-color: var(--ink); }
+  .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+  .filter-label { min-width: 76px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .chip {
+    min-height: 36px; padding: var(--space-2) var(--space-3); border: 1px solid var(--bronze-line);
+    border-radius: var(--radius); background: var(--bg); color: var(--ink-2);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  }
+  .chip:hover { border-color: var(--ink); color: var(--ink); }
+  .chip:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .filter-meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
+    padding-top: var(--space-3); border-top: 1px solid var(--bronze-line);
+    font-size: 13px; color: var(--ink-muted);
+  }
+  .reset-btn {
+    min-height: 36px; padding: var(--space-1) var(--space-3); background: transparent;
+    border: 1px solid var(--bronze-line); border-radius: var(--radius);
+    color: var(--bronze); font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .reset-btn:hover, .reset-btn:focus-visible {
+    border-color: var(--ink); color: var(--ink); outline: 2px solid var(--bronze); outline-offset: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 332px), 1fr));
+    gap: var(--space-5);
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--bronze-line);
+    border-radius: var(--radius); padding: var(--space-5);
+    display: flex; flex-direction: column; gap: var(--space-3); min-width: 0;
+  }
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+    font-size: 12px; color: var(--bronze); font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .status-pill {
+    padding: var(--space-1) var(--space-2); border-radius: 2px;
+    background: var(--surface-alt); color: var(--ink-2);
+    font-size: 12px; font-weight: 600;
+  }
+  .status-pill.live { background: var(--ok-bg); color: var(--ok-ink); }
+  .card h2 {
+    font-family: "Songti TC", "Hiragino Mincho ProN", serif;
+    font-size: 20px; font-weight: 600; line-height: 1.32; color: var(--ink);
+    letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .price-line { font-size: 14px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tag {
+    font-size: 12px; padding: var(--space-1) var(--space-2); border: 1px solid var(--bronze-line);
+    border-radius: 2px; color: var(--ink-2); background: var(--bg);
+  }
+  .meters {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);
+    padding: var(--space-3) 0; border-top: 1px solid var(--bronze-line); border-bottom: 1px solid var(--bronze-line);
+    font-size: 12px; color: var(--ink-muted);
+  }
+  .dots { display: inline-flex; gap: var(--space-1); margin-top: var(--space-1); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: oklch(49.5% 0.062 66 / 0.24); }
+  .dot.on { background: var(--ink); }
+  .size-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .size-table td { padding: var(--space-1) 0; border-bottom: 1px solid oklch(49.5% 0.062 66 / 0.16); vertical-align: top; }
+  .size-table td:first-child { font-weight: 600; width: 76px; color: var(--ink); white-space: nowrap; }
+  .flaw { border-left: 3px solid var(--danger); padding-left: var(--space-3); font-size: 13px; color: var(--ink-2); }
+  .flaw strong { color: var(--danger); font-weight: 600; }
+  .cue-box {
+    margin-top: auto; padding: var(--space-3); background: var(--surface-alt);
+    border-radius: var(--radius); display: flex; align-items: center;
+    justify-content: space-between; gap: var(--space-3); font-size: 12px; color: var(--ink-2); min-width: 0;
+  }
+  .cue-box span { line-height: 1.4; min-width: 0; overflow-wrap: anywhere; }
+  .copy-btn {
+    flex-shrink: 0; min-height: 36px; padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--ink); border-radius: 2px;
+    background: var(--surface); color: var(--ink);
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .copy-btn:hover, .copy-btn:focus-visible {
+    background: var(--ink); color: var(--surface); outline: 2px solid var(--bronze); outline-offset: 2px;
+  }
+  .watch-link {
+    display: inline-flex; align-items: center; align-self: flex-start; min-height: 36px;
+    font-size: 13px; font-weight: 600; color: var(--bronze); text-decoration: underline; text-underline-offset: 3px;
+  }
+  .state-box {
+    grid-column: 1 / -1; text-align: center; padding: var(--space-12) var(--space-5);
+    background: var(--surface); border: 1px dashed var(--bronze-line);
+    border-radius: var(--radius); color: var(--ink-2);
+  }
+  .state-box h3 { font-size: 18px; margin-bottom: var(--space-2); color: var(--ink); }
+  .state-box p { font-size: 14px; margin-bottom: var(--space-4); color: var(--ink-muted); }
+
+  .ref-section { margin-top: var(--space-10); padding-top: var(--space-7); border-top: 1px solid var(--bronze-line); }
+  .ref-section h2 {
+    font-family: "Songti TC", "Hiragino Mincho ProN", serif;
+    font-size: 24px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin-bottom: var(--space-4);
+  }
+  .table-wrap {
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--bronze-line); border-radius: var(--radius); background: var(--surface);
+  }
+  .ref-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
+  .ref-table th, .ref-table td { padding: var(--space-3) var(--space-4); text-align: left; border-bottom: 1px solid var(--bronze-line); }
+  .ref-table th { background: var(--surface-alt); color: var(--ink-2); font-size: 13px; font-weight: 600; }
+  .ref-table tr:last-child td { border-bottom: none; }
+
+  footer {
+    max-width: var(--max-w); margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-10);
+    border-top: 1px solid var(--bronze-line); font-size: 12px; color: var(--ink-muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2);
+  }
+  .sr-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#catalog">跳至版型資料庫</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="FitLab TW 身形試衣間首頁">
+      <span class="brand-en">FITLAB</span>
+      <span class="brand-zh">身形試衣間</span>
+    </a>
+    <a class="nav-cta" href="https://www.youtube.com/@FitLabTW" target="_blank" rel="noopener noreferrer">前往 @FitLabTW</a>
+  </div>
+</header>
+
+<div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="kicker">TAIPEI FITTING NOTES ｜ 版型資料庫</div>
+    <h1 id="hero-title">買前先看比例，少退一件是一步</h1>
+    <p class="hero-lead">依台灣常見身高體型（155 梨形、163 標準、160/62 微肉）與日系骨格分類，整理 ZARA / GU / UNIQLO 當期特價單品的真實尺寸、布料挺度、誠實缺點與關鍵顯瘦配件搜尋詞。</p>
+    <div class="hero-stats">
+      <span><strong>5</strong> 集完整檔案（EP01–EP05）</span>
+      <span><strong>3</strong> 組固定身高體型基準</span>
+      <span><strong>0</strong> 業配誇大｜先講缺點</span>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="篩選穿搭公式">
+    <div class="search-row">
+      <label class="filter-label" for="search-q">關鍵字</label>
+      <input class="search-input" id="search-q" type="search" placeholder="搜尋品牌、單品、鞋款（按 /）" autocomplete="off">
+    </div>
+    <div class="filter-row" role="group" aria-label="依身高與體型篩選">
+      <span class="filter-label">身高身形</span>
+      <button class="chip" type="button" data-group="body" data-value="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-group="body" data-value="155" aria-pressed="false">155/52 梨形</button>
+      <button class="chip" type="button" data-group="body" data-value="163" aria-pressed="false">163 標準</button>
+      <button class="chip" type="button" data-group="body" data-value="160" aria-pressed="false">160/62 微肉</button>
+    </div>
+    <div class="filter-row" role="group" aria-label="依骨格分類篩選">
+      <span class="filter-label">骨骼分類</span>
+      <button class="chip" type="button" data-group="skeletal" data-value="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-group="skeletal" data-value="波浪" aria-pressed="false">波浪型</button>
+      <button class="chip" type="button" data-group="skeletal" data-value="直線" aria-pressed="false">直線型</button>
+      <button class="chip" type="button" data-group="skeletal" data-value="自然" aria-pressed="false">自然型</button>
+    </div>
+    <div class="filter-row" role="group" aria-label="依日常風格篩選">
+      <span class="filter-label">日常風格</span>
+      <button class="chip" type="button" data-group="style" data-value="all" aria-pressed="true">全部</button>
+      <button class="chip" type="button" data-group="style" data-value="都會俐落" aria-pressed="false">都會俐落</button>
+      <button class="chip" type="button" data-group="style" data-value="韓系微甜" aria-pressed="false">韓系微甜</button>
+      <button class="chip" type="button" data-group="style" data-value="機車機能" aria-pressed="false">機車機能</button>
+      <button class="chip" type="button" data-group="style" data-value="日系簡約" aria-pressed="false">日系簡約</button>
+      <button class="chip" type="button" data-group="style" data-value="美式復古" aria-pressed="false">美式復古</button>
+    </div>
+    <div class="filter-meta">
+      <span id="match-count" aria-live="polite">載入版型資料中...</span>
+      <button class="reset-btn" id="reset-filters" type="button">重設篩選</button>
+    </div>
+  </section>
+
+  <section id="catalog" class="grid" aria-label="穿搭公式清單" data-state="loading">
+    <div class="state-box"><p>正在整理 FitLab 版型檔案...</p></div>
+  </section>
+
+  <section class="ref-section" aria-labelledby="skel-title">
+    <h2 id="skel-title">骨格速查 × 選碼原則</h2>
+    <div class="table-wrap">
+      <table class="ref-table">
+        <thead>
+          <tr><th>骨格類型</th><th>常見特徵</th><th>最加分剪裁</th><th>易顯腫地雷</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>波浪型</td><td>下半身視覺偏重、腰臀差明顯、鎖骨纖細</td><td>高腰短版上衣、A 字裙、4–4.5cm 短靴拉長</td><td>軟塌長大衣、低腰寬褲拖地</td></tr>
+          <tr><td>直線型</td><td>肩胸立體、腰線較短、腿型筆直</td><td>I 字直筒大衣、挺括西裝、V 領敞開穿</td><td>過度蓬鬆荷葉邊、軟棉寬褲疊加</td></tr>
+          <tr><td>自然型</td><td>骨架與關節感明顯、適合層次廓形</td><td>中長挺版丹寧、落肩針織馬甲、厚底樂福鞋</td><td>過於緊身薄針織、過度貼腿軟皮靴</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <div id="live-status" class="sr-live" aria-live="polite"></div>
+</main>
+
+<footer>
+  <span>身形試衣間 FitLab TW｜依官網版型數據與 AI 比例模擬整理，非品牌合作廣告。</span>
+  <span>「蝦皮搜尋詞」僅供比價搜尋，不含任何虛構連結。</span>
+</footer>
+
+<script>
+const ITEMS = [
+  {
+    id: "ep01", code: "EP01 ｜ GU #352152", status: "已公開", live: true,
+    title: "GU 彎刀牛仔褲（Barrel Leg）", price: "內長 72cm｜季節常態款",
+    bodies: ["155", "163", "160"], skeletal: ["波浪", "直線", "自然"], styles: ["都會俐落", "日系簡約"],
+    stiffness: 4, pilling: 1,
+    rows: [
+      ["155/52", "S 碼改褲長或搭 4cm 厚底鞋，避免褲腳堆疊"],
+      ["163 標準", "M 碼配短版針織直接露出腰線"],
+      ["160/62", "L 碼確認大腿圍，內搭同色系更俐落"]
+    ],
+    flaw: "梨形腰臀差大時後腰容易空，建議直接搭細皮帶收緊。",
+    cue: "真皮細腰帶 2.2cm", url: "https://youtube.com/shorts/NuS4ELjpXm8"
+  },
+  {
+    id: "ep02", code: "EP02 ｜ ZARA 冬季折扣", status: "排程 12/21", live: false,
+    title: "ZARA 冬季折扣季呢料長大衣", price: "官網 12/16 起｜折扣季 36 折起",
+    bodies: ["155", "163", "160"], skeletal: ["波浪", "直線"], styles: ["都會俐落"],
+    stiffness: 4, pilling: 2,
+    rows: [
+      ["155/52", "避開軟塌繭型無腰線款，改選直筒 H 版配短靴"],
+      ["163 標準", "衣長過小腿肚中段最俐落"],
+      ["160/62", "肩寬優先核對尺寸表，敞開穿留出垂直線"]
+    ],
+    flaw: "ZARA 折扣期退換貨縮短為 15 天，下單前先量肩寬與袖長。",
+    cue: "GAP 蝦皮商城 CashSoft 高領內搭", url: "https://youtube.com/shorts/7SaoC5fsfTM"
+  },
+  {
+    id: "ep03", code: "EP03 ｜ GU 聖誕跨年慶", status: "排程 12/22", live: false,
+    title: "COZY MELTON 短版連帽大衣 ＋ 羽毛紗", price: "NT$1,290 ＋ NT$490｜12/18–12/24",
+    bodies: ["155", "160"], skeletal: ["波浪", "直線"], styles: ["韓系微甜"],
+    stiffness: 4, pilling: 2,
+    rows: [
+      ["155/52", "S 碼敞開穿，羽毛紗紮進高腰 A 字短裙＋4.5cm 短靴"],
+      ["160/62", "胸圍偏合，內搭厚毛衣建議直接拿大一碼敞開"]
+    ],
+    flaw: "短版連帽全扣配澎澎長裙會橫向膨脹，微肉胸圍也偏貼。",
+    cue: "方頭低跟短靴 4.5cm 深咖", url: "https://www.youtube.com/@FitLabTW"
+  },
+  {
+    id: "ep04", code: "EP04 ｜ GU vs UNIQLO", status: "排程 12/24", live: false,
+    title: "WARM PADDED vs PUFFTECH 防風輕暖", price: "NT$1,290 vs NT$1,490｜12/25–12/31",
+    bodies: ["155", "160"], skeletal: ["直線", "自然"], styles: ["機車機能"],
+    stiffness: 3, pilling: 1,
+    rows: [
+      ["155/52", "選霧面薄款＋合身直筒九分褲，露出腳踝防膨"],
+      ["160/62", "深炭黑款半敞開＋同色內裡，視覺直線收斂"]
+    ],
+    flaw: "GU 寬鬆剪裁側面顯膨，若下身再配寬鬆棉褲會像米其林。",
+    cue: "極暖發熱打底衣 輕薄款", url: "https://www.youtube.com/@FitLabTW"
+  },
+  {
+    id: "ep05", code: "EP05 ｜ 4 風格賽馬", status: "排程 12/26", live: false,
+    title: "同一條深原色寬褲 × 四種台灣日常風格", price: "1 件單品實測｜韓系 / 日系 / 通勤 / 美式",
+    bodies: ["155"], skeletal: ["波浪", "直線", "自然"], styles: ["韓系微甜", "日系簡約", "都會俐落", "美式復古"],
+    stiffness: 4, pilling: 1,
+    rows: [
+      ["韓系/日系", "奶油短針織配低跟靴；條紋襯衫疊馬甲配樂福鞋"],
+      ["通勤/美式", "深灰短西裝配皮帶；學院大學 T 配厚底復古球鞋"]
+    ],
+    flaw: "深原色寬褲若沒繫腰帶固定高腰點，155 梨形易滑到肚臍下顯短。",
+    cue: "真皮細腰帶 2.2cm ＋ 4cm 厚底樂福鞋", url: "https://www.youtube.com/@FitLabTW"
+  }
+];
+
+const state = { body: "all", skeletal: "all", style: "all", query: "", uiState: "loading" };
+const catalog = document.getElementById("catalog");
+const matchCount = document.getElementById("match-count");
+const liveStatus = document.getElementById("live-status");
+const banner = document.getElementById("status-banner");
+const searchInput = document.getElementById("search-q");
+
+function showBanner(msg, kind) {
+  if (!msg) {
+    banner.className = "banner hidden";
+    banner.textContent = "";
+    return;
+  }
+  banner.className = kind === "error" ? "banner error" : "banner";
+  banner.textContent = msg;
+}
+
+function updateConnectivity() {
+  if (navigator.onLine === false) {
+    showBanner("目前為離線模式（offline）：本頁已內建全部 5 集文字公式，但 YouTube 連結需連線後開啟。", "info");
+  } else {
+    showBanner("", "info");
+  }
+}
+
+function renderDots(n) {
+  let out = '<div class="dots" aria-hidden="true">';
+  for (let i = 0; i < 5; i += 1) out += `<span class="dot${i < n ? " on" : ""}"></span>`;
+  return out + "</div>";
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function filteredItems() {
+  const q = state.query.trim().toLowerCase();
+  return ITEMS.filter((it) => {
+    const okBody = state.body === "all" || it.bodies.includes(state.body);
+    const okSkel = state.skeletal === "all" || it.skeletal.includes(state.skeletal);
+    const okStyle = state.style === "all" || it.styles.includes(state.style);
+    const hay = `${it.code} ${it.title} ${it.price} ${it.flaw} ${it.cue} ${it.styles.join(" ")}`.toLowerCase();
+    return okBody && okSkel && okStyle && (!q || hay.includes(q));
+  });
+}
+
+function renderErrorState(err) {
+  state.uiState = "error";
+  catalog.dataset.state = "error";
+  catalog.innerHTML = `<div class="state-box"><h3>版型資料讀取異常</h3><p>${escapeHtml(err.message || "請重試載入。")}</p><button class="reset-btn" type="button" id="retry-btn">重新載入</button></div>`;
+  document.getElementById("retry-btn").addEventListener("click", renderCatalog);
+}
+
+function renderCatalog() {
+  try {
+    const list = filteredItems();
+    matchCount.textContent = `顯示 ${list.length} / ${ITEMS.length} 筆實測公式`;
+    if (!list.length) {
+      state.uiState = "empty";
+      catalog.dataset.state = "empty";
+      catalog.innerHTML = `<div class="state-box"><h3>找不到完全符合的組合</h3><p>試著放寬骨格分類、日常風格或搜尋關鍵字，或先檢視全部 5 集版型檔案。</p><button class="reset-btn" type="button" id="empty-reset">顯示全部公式</button></div>`;
+      document.getElementById("empty-reset").addEventListener("click", resetFilters);
+      return;
+    }
+    state.uiState = "ready";
+    catalog.dataset.state = "ready";
+    catalog.innerHTML = list.map((it) => {
+      const tags = [...it.skeletal.map((s) => `${s}型`), ...it.styles].slice(0, 5).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+      const rows = it.rows.map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`).join("");
+      const pillCls = it.live ? "status-pill live" : "status-pill";
+      const linkLabel = it.url.includes("/shorts/") ? "觀看本集 Shorts" : "前往頻道看排程";
+      return `<article class="card">
+        <div class="card-top"><span>${escapeHtml(it.code)}</span><span class="${pillCls}">${escapeHtml(it.status)}</span></div>
+        <h2>${escapeHtml(it.title)}</h2>
+        <div class="price-line">${escapeHtml(it.price)}</div>
+        <div class="tag-list">${tags}</div>
+        <div class="meters"><div>布料挺度 ${it.stiffness}/5${renderDots(it.stiffness)}</div><div>起球風險 ${it.pilling}/5${renderDots(it.pilling)}</div></div>
+        <table class="size-table"><tbody>${rows}</tbody></table>
+        <div class="flaw"><strong>誠實缺點：</strong>${escapeHtml(it.flaw)}</div>
+        <div class="cue-box"><span>蝦皮搜尋詞：<strong>${escapeHtml(it.cue)}</strong></span><button class="copy-btn" type="button" data-cue="${escapeHtml(it.cue)}">複製</button></div>
+        <a class="watch-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>
+      </article>`;
+    }).join("");
+    catalog.querySelectorAll(".copy-btn").forEach((btn) => btn.addEventListener("click", () => handleCopy(btn)));
+  } catch (err) {
+    renderErrorState(err);
+  }
+}
+
+async function handleCopy(btn) {
+  const txt = btn.dataset.cue || "";
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("permission denied");
+    await navigator.clipboard.writeText(txt);
+    btn.textContent = "已複製";
+    liveStatus.textContent = `已複製搜尋詞：${txt}`;
+  } catch (_err) {
+    showBanner(`瀏覽器未允許剪貼簿權限（permission），請手動複製：「${txt}」`, "error");
+    btn.textContent = "請手動複製";
+  }
+  setTimeout(() => { btn.textContent = "複製"; }, 1800);
+}
+
+function resetFilters() {
+  state.body = "all";
+  state.skeletal = "all";
+  state.style = "all";
+  state.query = "";
+  searchInput.value = "";
+  document.querySelectorAll(".chip").forEach((c) => {
+    c.setAttribute("aria-pressed", c.dataset.value === "all" ? "true" : "false");
+  });
+  showBanner("", "info");
+  renderCatalog();
+}
+
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    state[chip.dataset.group] = chip.dataset.value;
+    document.querySelectorAll(`.chip[data-group="${chip.dataset.group}"]`).forEach((btn) => {
+      btn.setAttribute("aria-pressed", btn === chip ? "true" : "false");
+    });
+    renderCatalog();
+  });
+});
+
+searchInput.addEventListener("input", (e) => {
+  if (e.isComposing) return;
+  state.query = e.target.value;
+  renderCatalog();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.isComposing) return;
+  if (e.key === "/" && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+  } else if (e.key === "Escape") {
+    resetFilters();
+  }
+});
+
+window.addEventListener("online", updateConnectivity);
+window.addEventListener("offline", updateConnectivity);
+document.getElementById("reset-filters").addEventListener("click", resetFilters);
+updateConnectivity();
+renderCatalog();
+</script>
+</body>
+</html>
